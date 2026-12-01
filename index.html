@@ -57,10 +57,21 @@
           <select id="zoom"><option value="fit">Fit width</option><option value="actual">100%</option></select>
         </label>
         <label class="field">Resolution
-          <select id="scale"><option value="2">2x</option><option value="3" selected>3x</option><option value="4">4x</option></select>
+          <select id="scale"><option value="1">1x</option><option value="2">2x</option><option value="3" selected>3x</option><option value="4">4x</option></select>
         </label>
         <button id="dlPng" class="primary">Download HD PNG</button>
         <button id="dlSvg">SVG</button>
+      </div>
+    </div>
+
+    <div id="premium" class="vars" hidden>
+      <strong style="font-size:13px">Unlock HD PNG and SVG</strong>
+      <span class="hint">- free downloads are 1x with a small watermark</span>
+      <div class="row" style="margin:8px 0 0">
+        <a id="buy" class="btnlink" href="#" target="_blank" rel="noopener">Buy premium</a>
+        <input id="licenseKey" type="text" placeholder="License key (if you have one)" aria-label="License key">
+        <button id="activate" type="button">Activate</button>
+        <span id="premStatus" class="hint" aria-live="polite"></span>
       </div>
     </div>
 
@@ -91,6 +102,7 @@
 <script src="src/render.js"></script>
 <script src="src/examples.js"></script>
 <script src="src/ai.js"></script>
+<script src="src/premium.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

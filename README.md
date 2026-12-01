@@ -9,7 +9,7 @@ Write game logic as simple pseudocode and get a **call graph** and a **flow char
 - **Example games** to try: turn-based battle, platformer frame loop, card game round, recursion.
 - **Call graph**: dashed edges for conditional calls, magenta for recursion, faded nodes for functions that are never called.
 - **Flow charts**: click a function. Starting values are evaluated, so branches that can't happen with those values fade out. Edit the values and click *Re-evaluate*.
-- **HD PNG / SVG download** with a resolution picker.
+- **HD PNG / SVG download** with a resolution picker. Optional premium gate (free = 1x watermarked PNG): see [docs/PREMIUM.md](docs/PREMIUM.md).
 - **AI demo**: describe a game in plain English and Claude writes the pseudocode, which is drawn immediately. If the first answer doesn't parse, it is sent back once for repair.
 - Friendly errors with line numbers (click the message to jump to the line).
 
@@ -19,7 +19,7 @@ Open `index.html` in a browser, or serve the folder:
 
 ```bash
 python3 -m http.server 8000   # then visit http://localhost:8000
-npm test                      # 16 tests, Node 18+, no dependencies
+npm test                      # 21 tests, Node 18+, no dependencies
 ```
 
 ## The language in 20 seconds
@@ -50,6 +50,7 @@ Full reference: [docs/SYNTAX.md](docs/SYNTAX.md).
 | `src/render.js` | SVG drawing |
 | `src/app.js` | Page controller and PNG/SVG export |
 | `src/ai.js`, `worker/proxy.js` | AI demo and optional server-side proxy |
+| `src/premium.js`, `worker/verify.js` | Premium gate and Stripe purchase verification (no webhooks needed) |
 | `tests/` | `node:test` suites |
 | `docs/` | Syntax, architecture, deployment, AI integration |
 
