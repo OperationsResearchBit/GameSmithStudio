@@ -9,7 +9,7 @@ window.GAMESMITH_CONFIG = {
 
   // Premium HD export (docs/PREMIUM.md). While enabled is false everything is free.
   premium: {
-    enabled: false,
+    enabled: true,
     checkoutUrl: "", // Stripe Payment Link whose success URL ends in ?session_id={CHECKOUT_SESSION_ID}
     verifyUrl: ""    // URL of worker/verify.js
   }

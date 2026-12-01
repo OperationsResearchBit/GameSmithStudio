@@ -157,16 +157,37 @@
     });
   }
 
-  async function downloadPng() {
+  function toJpg(blob) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = img.naturalWidth; c.height = img.naturalHeight;
+      const g = c.getContext("2d");
+      g.fillStyle = "#ffffff"; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      c.toBlob((b) => (b ? resolve(b) : reject(new Error("Could not create the JPG"))), "image/jpeg", 0.92);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Could not create the JPG")); };
+    img.src = url;
+  });
+}
+
+async function downloadPng() {
     const btn = $("dlPng");
     btn.disabled = true;
     $("exportStatus").textContent = "Rendering...";
     try {
       const locked = !premium.isPremium();
       const scale = locked ? 1 : parseInt($("scale").value, 10);
-      const out = await rasterise(state.svg, state.w, state.h, scale, locked);
-      download(out.blob, "gamesmith-" + state.name + "-" + scale + "x.png");
-      $("exportStatus").textContent = "Saved " + out.w + " x " + out.h + " px PNG.";
+      let fmt = $("format").value; let note = "";
+    if (fmt === "png" && locked) { fmt = "jpg"; note = " (PNG is premium, so it was saved as JPG.)"; }
+    const out = await rasterise(state.svg, state.w, state.h, scale, locked);
+    const fileBlob = fmt === "jpg" ? await toJpg(out.blob) : out.blob;
+      download(fileBlob, "gamesmith-" + state.name + "-" + scale + "x." + fmt);
+      $("exportStatus").textContent = "Saved " + out.w + " x " + out.h + " px " + fmt.toUpperCase() + "." + note;
     } catch (err) {
       $("exportStatus").textContent = err.message;
     } finally {
@@ -218,7 +239,7 @@
       o.textContent = v + "x" + (!on && v > 1 ? " (premium)" : "");
     });
     sel.value = on ? "3" : "1";
-    $("dlPng").textContent = on ? "Download HD PNG" : "Download PNG (free, 1x)";
+    $("dlPng").textContent = on ? "Download HD image" : "Download image (free, 1x)";
     $("dlSvg").textContent = on ? "SVG" : "SVG (premium)";
     $("premium").hidden = on || !premium.enabled();
     if (PCFG.checkoutUrl) $("buy").href = PCFG.checkoutUrl; else $("buy").classList.add("off");
