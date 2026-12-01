@@ -45,7 +45,7 @@
 
   /* ----------------------------- rendering --------------------------- */
   function show(svg, w, h) {
-    state.svg = svg; state.w = w; state.h = h;
+    svg = window.GameSmithIcons ? window.GameSmithIcons.apply(svg) : svg; state.svg = svg; state.w = w; state.h = h;
     $("stage").innerHTML = svg;
   }
 

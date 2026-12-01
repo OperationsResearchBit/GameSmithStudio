@@ -8,6 +8,7 @@ window.GAMESMITH_CONFIG = {
   proxyUrl: "",
 
   // Premium HD export (docs/PREMIUM.md). While enabled is false everything is free.
+  icons: { enabled: true, source: "https://raw.githubusercontent.com/OperationsResearchBit/LoopLabs/main/icons/manifest.json" },
   premium: {
     enabled: true,
     checkoutUrl: "", // Stripe Payment Link whose success URL ends in ?session_id={CHECKOUT_SESSION_ID}
