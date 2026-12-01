@@ -1,0 +1,9 @@
+{
+  "name": "gamesmith-studio",
+  "version": "1.0.0",
+  "description": "Turn game-logic pseudocode into call graphs and flow charts, downloadable as HD PNG.",
+  "license": "AGPL-3.0-or-later",
+  "repository": "github:OperationsResearchBit/GameSmithStudio",
+  "private": true,
+  "scripts": { "test": "node --test tests/*.test.js" }
+}
